@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XP-Vidoes</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23000000'/%3E%3Ctext x='7' y='22' font-family='Arial, sans-serif' font-size='18' font-weight='bold' fill='%233366FF'%3EX%3C/text%3E%3Ctext x='17' y='22' font-family='Arial, sans-serif' font-size='18' font-weight='bold' fill='%23FFFFFF'%3EP%3C/text%3E%3C/svg%3E">
+</head>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+             <a href="#" class="logo" id="logoLink">
+                <span class="logo-text"><span class="logo-x">X</span><span class="logo-p">P</span> <span class="logo-videos">VIDEOS</span></span>
+            </a>
+            <!-- <a href="#" class="logo" onclick="showHomepage()">TubeStream</a> -->
+            <div class="search-container">
+                <input type="text" class="search-bar" placeholder="Search videos..." id="searchInput">
+                <button class="search-btn" onclick="performSearch()">🔍</button>
+            </div>
+            <div class="nav-actions">
+                <button id="themeToggle" class="theme-toggle-btn">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Categories Navigation
+    <div class="categories-nav">
+        <div class="categories-container">
+            <div class="category-tabs">
+                <button class="category-tab active" onclick="filterByCategory('all')">All</button>
+                <button class="category-tab" onclick="filterByCategory('trending')">Trending</button>
+                <button class="category-tab" onclick="filterByCategory('most-viewed')">Most Viewed</button>
+                <button class="category-tab" onclick="filterByCategory('recent')">Recent</button>
+                <button class="category-tab" onclick="filterByCategory('youtube')">YouTube</button>
+                <button class="category-tab" onclick="filterByCategory('vimeo')">Vimeo</button>
+                <button class="category-tab" onclick="filterByCategory('dailymotion')">Dailymotion</button>
+                <button class="category-tab" onclick="filterByCategory('xvideos')">XVideos</button>
+                <button class="category-tab" onclick="filterByCategory('pornhub')">Pornhub</button>
+                <button class="category-tab" onclick="filterByCategory('twitch')">Twitch</button>
+                <button class="category-tab" onclick="filterByCategory('generic')">Other Sites</button>
+            </div>
+        </div>
+    </div> -->
+
+    <!-- Homepage -->
+    <div id="homepage" class="main-container">
+        <!-- <h2 class="section-title">Featured Videos</h2> -->
+        <div id="videoGrid" class="video-grid">
+            <!-- Videos will be loaded here -->
+        </div>
+        <div id="noResults" class="no-results" style="display: none;">
+            No videos found matching your search.
+        </div>
+        <div class="load-more-container">
+            <button id="loadMoreBtn" class="load-more-btn" style="display: none;">Load More</button>
+        </div>
+    </div>
+
+    <!-- Watch Page -->
+    <div id="watchPage" class="watch-container">
+        <div class="watch-layout">
+            <div class="video-main">
+                <button class="back-btn" onclick="showHomepage()">← Back to Home</button>
+                <div class="video-player">
+                    <iframe id="videoEmbed" class="video-embed" allowfullscreen></iframe>
+                </div>
+                <div class="video-details">
+                    <h1 id="watchTitle" class="video-title-large"></h1>
+                    <div class="video-stats">
+                        <span id="watchProvider"></span>
+                        <span id="watchViews"></span>
+                        <span id="watchDate"></span>
+                    </div>
+                    <div class="video-actions">
+                        <button id="likeButton" class="action-btn">
+                            <svg viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" focusable="false" class="style-scope yt-icon" style="pointer-events: none; display: block; width: 100%; height: 100%;"><g class="style-scope yt-icon"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-1.91l-.01-.01L23 10z" class="style-scope yt-icon"></path></g></svg>
+                            <span id="likeCount"></span>
+                        </button>
+                        <div class="reactions">
+                            <button class="reaction-btn" data-reaction="❤️">❤️</button>
+                            <button class="reaction-btn" data-reaction="😂">😂</button>
+                            <button class="reaction-btn" data-reaction="🔥">🔥</button>
+                            <button class="reaction-btn" data-reaction="🤯">🤯</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Comment Section -->
+                <div id="comment-section" class="comment-section">
+                    <h2 id="commentCount">Comments</h2>
+                    <form id="comment-form">
+                        <input type="text" id="comment-author" placeholder="Your Name" required>
+                        <textarea id="comment-text" placeholder="Add a comment..." rows="3" required></textarea>
+                        <button type="submit">Comment</button>
+                    </form>
+                    <div id="comment-list">
+                        <!-- Comments will be loaded here -->
+                    </div>
+                </div>
+            </div>
+            <div id="relatedVideos" class="related-videos-container"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <p>&copy; 2025 XP-Videos. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
